@@ -1,0 +1,14 @@
+services:
+  erp:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-this-production-secret}
+      DATABASE_PATH: /app/data/erp.db
+      ALLOWED_ORIGIN: ${ALLOWED_ORIGIN:-http://localhost:3000}
+    volumes:
+      - erp-data:/app/data
+    restart: unless-stopped
+volumes:
+  erp-data:
